@@ -1,9 +1,3 @@
-# Results · 依顯卡查看
+# Results
 
-| 顯卡 | 模型與引擎 | 測試範圍 | 主要結果 |
-|---|---|---|---|
-| [RTX 3060 12 GB](results/rtx-3060-12gb.md) | Qwen4-35B-A3B UD-IQ4_XS · Strata 0.1.83 | 85 筆，6K～128K | 128K 冷讀 74.33 秒，保留歷史追加約 1K 為 1.17 秒 |
-
-每張顯卡各有一份報告。同卡不同模型、引擎與設定分組比較。舊報告摘錄另列，不計入本次樣本。
-
-[測試方法](method.md) · [原始數據](../results/) · [首頁](../README.md)
+[依 CPU、GPU、VRAM 與 RAM 查看設備、模型與實驗](../devices/README.md)

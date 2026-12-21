@@ -1,0 +1,5 @@
+{
+  "name": "Qwen4-35B-A3B",
+  "quantization": "UD-IQ4_XS",
+  "format": "GGUF"
+}

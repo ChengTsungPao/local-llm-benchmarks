@@ -1,0 +1,5 @@
+{
+  "engine": "Strata 0.1.83",
+  "context_tokens": 262144,
+  "gateway_model": "qwen4-35b-a3b-iq4xs-256k-strata"
+}

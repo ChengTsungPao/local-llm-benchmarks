@@ -1,6 +1,6 @@
-# RTX 3060 12 GB · Qwen4-35B-A3B UD-IQ4_XS
+# i5-11400 · RTX 3060 12 GB · 32 GB RAM · Qwen4-35B-A3B UD-IQ4_XS
 
-[顯卡索引](../results.md) · [測試方法](../method.md) · [85 筆測量](../../results/measurements.csv) · [原始 JSON](../../results/raw) · [實際 OMP 案例](../diagnosis.md)
+[設備與模型](../../../README.md) · [硬體](../../hardware.json) · [模型](../../../../models/qwen4-35b-a3b-ud-iq4-xs.json) · [引擎設定](experiment.json) · [測試方法](method.md) · [85 筆測量](results/measurements.csv) · [原始 JSON](results/raw) · [實際 OMP 案例](diagnosis.md)
 
 **選擇工作長度時，先看能接受多少冷讀等待。** 若要求首 token 在 10 秒內，這張卡冷讀實測到 16K 仍符合，32K 需 17.46 秒。若對話能保留前綴，128K 後再加約 1K 只等 1.17 秒，但一次加 16K 到 128K 要等 11.02 秒。
 
@@ -26,7 +26,7 @@
 
 ## 2. 冷讀會不會越跑越慢？
 
-OMP prefill 共 18 筆，三輪分別升序、降序、打散長度。[引擎紀錄](../../results/engine-baseline.csv) 確認每筆重用量皆為 0。
+OMP prefill 共 18 筆，三輪分別升序、降序、打散長度。[引擎紀錄](results/engine-baseline.csv) 確認每筆重用量皆為 0。
 
 | 目標 | 第 1 輪 | 第 2 輪 | 第 3 輪 | 中位 TTFT | 輸入 tok/s 中位 | 極差 ÷ 中位 |
 |---|---|---|---|---|---|---|
@@ -58,7 +58,7 @@ OMP prefill 共 18 筆，三輪分別升序、降序、打散長度。[引擎紀
 
 ## 4. 為何只改尾句還要等幾秒？
 
-OMP `--cache`，每組保留開頭，末句 A 改 B。表中重用率為第二筆的引擎重用量 ÷ 該筆輸入量。[OMP 與引擎逐筆對照](../../results/omp.csv)
+OMP `--cache`，每組保留開頭，末句 A 改 B。表中重用率為第二筆的引擎重用量 ÷ 該筆輸入量。[OMP 與引擎逐筆對照](results/omp.csv)
 
 | 輸入 | 首筆 TTFT | 首筆已重用 | 改尾 TTFT | 改尾重用 | 改尾重讀 | 重用率 |
 |---|---|---|---|---|---|---|
@@ -75,7 +75,7 @@ OMP `--cache`，每組保留開頭，末句 A 改 B。表中重用率為第二�
 
 ## 5. 每輪多加 16K，快取會整段失效嗎？
 
-[連續八輪](../../results/raw/prefix/chain.json) 保留全部歷史，固定加入助理回覆 OK。表中的長度是追加後的累積量。
+[連續八輪](results/raw/prefix/chain.json) 保留全部歷史，固定加入助理回覆 OK。表中的長度是追加後的累積量。
 
 | 累積 | 重用 | 重讀 | TTFT | 引擎 Prefill | 重讀 tok/s | 相對首輪 |
 |---|---|---|---|---|---|---|
@@ -113,23 +113,23 @@ High 有多次用完推理預算，觸發引擎分段生成。原收集程式剔
 | Low | 0.187 | 52 | 0.828 | 1.015 | 1.203 |
 | High | 0.172 | 826 | 11.609 | 11.781 | 11.906 |
 
-High 早於 Off 收到首 token，卻晚 11.56 秒看到回答。若實際需求是「多久看到有用內容」，先比較可見延遲與正確率。Off 這次最早開始回答，Low 則最早結束。OMP 介面顯示 Off 時仍須確認送出的參數，見[實際案例](../diagnosis.md)。
+High 早於 Off 收到首 token，卻晚 11.56 秒看到回答。若實際需求是「多久看到有用內容」，先比較可見延遲與正確率。Off 這次最早開始回答，Low 則最早結束。OMP 介面顯示 Off 時仍須確認送出的參數，見[實際案例](diagnosis.md)。
 
 ## 7. Gateway 是否有插單？VRAM 是否夠用？
 
-[監控 CSV](../../results/monitor) 以相對時間取樣，請求增量可與保留筆數核對。
+[監控 CSV](results/monitor) 以相對時間取樣，請求增量可與保留筆數核對。
 
 | 組別 | 取樣 | 請求增量 | 保留筆數 | 最大佇列 | VRAM MiB |
 |---|---|---|---|---|---|
-| [冷讀首輪（部分）](../../results/monitor/prefill-partial.csv) | 54 | 未知 | 6 | 0 | 11,802～11,834 |
-| [冷讀後兩輪](../../results/monitor/prefill-repeat.csv) | 529 | 12 | 12 | 0 | 11,802～11,802 |
-| [改尾句](../../results/monitor/omp.csv) | 320 | 12 | 12 | 0 | 11,801～11,860 |
-| [重送與追加](../../results/monitor/direct.csv) | 567 | 18 | 18 | 0 | 11,801～11,801 |
-| [連續追加](../../results/monitor/chain.csv) | 221 | 8 | 8 | 0 | 11,801～11,801 |
-| [Thinking](../../results/monitor/effort.csv) | 1,179 | 31 | 24 | 0 | 11,909～11,909 |
+| [冷讀首輪（部分）](results/monitor/prefill-partial.csv) | 54 | 未知 | 6 | 0 | 11,802～11,834 |
+| [冷讀後兩輪](results/monitor/prefill-repeat.csv) | 529 | 12 | 12 | 0 | 11,802～11,802 |
+| [改尾句](results/monitor/omp.csv) | 320 | 12 | 12 | 0 | 11,801～11,860 |
+| [重送與追加](results/monitor/direct.csv) | 567 | 18 | 18 | 0 | 11,801～11,801 |
+| [連續追加](results/monitor/chain.csv) | 221 | 8 | 8 | 0 | 11,801～11,801 |
+| [Thinking](results/monitor/effort.csv) | 1,179 | 31 | 24 | 0 | 11,909～11,909 |
 
 - 冷讀後兩輪、改尾、重送、連續追加的請求量符合預期。Thinking 多了 7 筆，含重試，不能視為 7 次外部插單。只有這組確認 Memory Hub 已暫停。serial 無配套紀錄。
-- 取樣沒看到排隊仍可能漏掉短工作。[日常案例](../diagnosis.md) 曾重用 90.58%，Prefill 8.62 秒，OMP TTFT 卻達 202.97 秒。差額 194.35 秒也含傳輸與客戶端處理。
+- 取樣沒看到排隊仍可能漏掉短工作。[日常案例](diagnosis.md) 曾重用 90.58%，Prefill 8.62 秒，OMP TTFT 卻達 202.97 秒。差額 194.35 秒也含傳輸與客戶端處理。
 - 峰值 11,909 MiB 約佔 12 GiB 的 96.9%。這是整張卡的讀值，無法推算 KV 在 VRAM 的命中率。這批 CSV 沒有 RAM 時序。
 
 ## 8. 歷史參考：設定 256K 是否拖慢 Decode？
@@ -162,4 +162,4 @@ High 早於 Off 收到首 token，卻晚 11.56 秒看到回答。若實際需求
 | 插單是否破壞快取 | A → A+1K 對照 A → B → A+1K，固定 B，重複多輪 | 回到 A 時的重用量與排隊時間 |
 | 是否調低 Thinking | 同一批真實程式題，明確傳 Off、Low、High，保留所有重試 | 可見延遲、總時間、測試通過率 |
 
-[重跑指令與欄位](../method.md) · [回到首頁](../../README.md)
+[重跑指令與欄位](method.md) · [回到首頁](../../../../README.md)

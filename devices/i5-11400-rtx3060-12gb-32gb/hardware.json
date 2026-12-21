@@ -1,0 +1,8 @@
+{
+  "cpu": "Intel Core i5-11400",
+  "gpu": "NVIDIA RTX 3060",
+  "vram_gb": 12,
+  "ram_gb": 32,
+  "ram_type": "DDR4-3200 (4 x 8 GB)",
+  "os": "Windows 11"
+}

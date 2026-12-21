@@ -1,10 +1,16 @@
 # Local LLM Benchmarks
 
-**Qwen4-35B-A3B UD-IQ4_XS · RTX 3060 12 GB · Strata 0.1.83 · OMP 19.8.6**
+[設備與模型索引](devices/README.md) · [新增設備或模型](docs/devices.md)
 
-[顯卡索引](docs/results.md) · [RTX 3060 詳細分析](docs/results/rtx-3060-12gb.md) · [環境與重跑](docs/method.md) · [OMP 慢回應案例](docs/diagnosis.md) · [85 筆 CSV](results/measurements.csv)
+每組 CPU、GPU、VRAM 與系統 RAM 獨立建檔。每台設備依模型與量化版本分組，各自保留不同日期、引擎和設定的實驗。
 
-## 128K 等多久？
+## 基準設備 · i5-11400 / RTX 3060 12 GB / 32 GB DDR4
+
+**Qwen4-35B-A3B UD-IQ4_XS · Strata 0.1.83 · OMP 19.8.6 · Context 256K**
+
+[完整分析](devices/i5-11400-rtx3060-12gb-32gb/qwen4-35b-a3b-ud-iq4-xs/2026-12-20-strata-256k/README.md) · [環境與重跑](devices/i5-11400-rtx3060-12gb-32gb/qwen4-35b-a3b-ud-iq4-xs/2026-12-20-strata-256k/method.md) · [OMP 慢回應案例](devices/i5-11400-rtx3060-12gb-32gb/qwen4-35b-a3b-ud-iq4-xs/2026-12-20-strata-256k/diagnosis.md) · [85 筆 CSV](devices/i5-11400-rtx3060-12gb-32gb/qwen4-35b-a3b-ud-iq4-xs/2026-12-20-strata-256k/results/measurements.csv)
+
+### 128K 等多久？
 
 | Scenario | 等到什麼 | 秒 |
 |---|---|---:|
@@ -16,11 +22,11 @@
 
 首 token 可能是推理。除冷讀外，各條件僅一筆保留值。High 重試可能讓結果偏快。
 
-## 回應慢，先查哪裡？
+### 回應慢，先查哪裡？
 
-[![依序檢查 Gateway 排隊、首 token、可見回答與生成耗時，點圖查看實例](docs/latency.svg)](docs/diagnosis.md)
+[![依序檢查 Gateway 排隊、首 token、可見回答與生成耗時，點圖查看實例](docs/latency.svg)](devices/i5-11400-rtx3060-12gb-32gb/qwen4-35b-a3b-ud-iq4-xs/2026-12-20-strata-256k/diagnosis.md)
 
-## 測了哪些項目？
+### 測了哪些項目？
 
 | Benchmark | 輸入與變因 | 筆數 | 觀察 |
 |---|---|---:|---|
@@ -31,9 +37,9 @@
 | API · Multi-turn Growth | 每輪加 16K，累積至 128K | 8 | 後 7 輪各重讀 16,388 tokens |
 | API · Reasoning Effort | 4 種長度 × 3 種推理設定 × 2 次 | 24 | Off 無推理 tokens，單題嚴格比對 0/8 |
 
-[監控資料](results/monitor) 含 Gateway 請求數、佇列與 VRAM，未收錄 RAM 時序。[日常 OMP 案例](docs/diagnosis.md) 另計。
+[監控資料](devices/i5-11400-rtx3060-12gb-32gb/qwen4-35b-a3b-ud-iq4-xs/2026-12-20-strata-256k/results/monitor) 含 Gateway 請求數、佇列與 VRAM，未收錄 RAM 時序。[日常 OMP 案例](devices/i5-11400-rtx3060-12gb-32gb/qwen4-35b-a3b-ud-iq4-xs/2026-12-20-strata-256k/diagnosis.md) 另計。
 
-## 調校時要控制什麼？
+### 調校時要控制什麼？
 
 | Item | 基準與注意事項 |
 |---|---|
@@ -43,4 +49,4 @@
 | KV Cache & Memory | 固定 `--kv int8 --kv-resident 16384`。前綴重用率不代表 VRAM 命中率。換對話時查 RAM 和 Conversation Cache 狀態。 |
 | Open Questions | 32K / 64K resident、插單因果、超過 128K 的輸入、持續 Decode 與程式設計品質。 |
 
-[離線驗證](scripts/verify.py) 用 `python scripts/verify.py`。實跑會占用 GPU 並可能取代對話快取，請先看[重跑步驟](docs/method.md)。
+[離線驗證](scripts/verify.py) 用 `python scripts/verify.py`。實跑會占用 GPU 並可能取代對話快取，請先看[重跑步驟](devices/i5-11400-rtx3060-12gb-32gb/qwen4-35b-a3b-ud-iq4-xs/2026-12-20-strata-256k/method.md)。

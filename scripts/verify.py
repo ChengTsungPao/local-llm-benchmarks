@@ -6,7 +6,9 @@ import sys
 from pathlib import Path
 from statistics import median
 
-root = Path(__file__).resolve().parents[1] / "results"
+root = Path(__file__).resolve().parents[1] / (
+    "devices/i5-11400-rtx3060-12gb-32gb/qwen4-35b-a3b-ud-iq4-xs/2026-12-20-strata-256k/results"
+)
 raw = root / "raw"
 columns = "test target_k phase input_tokens reused_tokens read_tokens prefill_ms ttft_s visible_s total_s output_tokens reasoning_tokens exact_match source".split()
 rows = []

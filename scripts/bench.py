@@ -9,6 +9,7 @@ import urllib.request
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import quote
 
 MODEL = "qwen4-35b-a3b-iq4xs-256k-strata"
 BASE = "http://127.0.0.1:8790"
@@ -179,7 +180,8 @@ def sample(tag, writer):
 
 
 def benchmark(test, seed, requests):
-    out = Path(__file__).resolve().parents[1] / "runs" / f"{test}-{seed}"
+    folder = "model-" + quote(args.model, safe="")
+    out = Path(__file__).resolve().parents[1] / "runs" / args.device / folder / f"{test}-{seed}"
     out.mkdir(parents=True)
     print(out)
     with (out / "monitor.csv").open("w", newline="") as f, ThreadPoolExecutor(
@@ -222,7 +224,19 @@ if __name__ == "__main__":
         action="store_true",
         help="Actually send requests. Default is offline preview.",
     )
+    devices = Path(__file__).resolve().parents[1] / "devices"
+    parser.add_argument(
+        "--device",
+        choices=sorted(p.parent.name for p in devices.glob("*/hardware.json")),
+        help="Group local runs by hardware profile. Defaults to unassigned.",
+    )
+    parser.add_argument("--model", default=MODEL, help="Exact active Gateway model ID")
     args = parser.parse_args()
+    if not args.model or args.model.strip() != args.model:
+        parser.error("Expected a nonempty Gateway model ID")
+    MODEL = args.model
+    if args.device is None:
+        args.device = "unassigned"
     seed = uuid.uuid4().hex
     reqs = plan(args.test, args.k, seed)
     if args.run:
