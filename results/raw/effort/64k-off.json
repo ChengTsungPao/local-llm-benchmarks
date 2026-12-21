@@ -1,0 +1,63 @@
+{
+  "seed": "b8267677e1b9441b9bbbec5899b686a1",
+  "rows": [
+    {
+      "ttft": 35.079,
+      "visible": 35.079,
+      "total": 40.329,
+      "answer": "**13, 16, 136**\n\n- **Queue delay = 13 s** — B arrives at t=4, but the server is busy with A until t=17, so B waits 17 − 4 = 13 s.\n- **Time to first token = 16 s** — B starts prefill at t=17, prefill takes 3 s, so the first token emerges at t=20; 20 − 4 = 16 s.\n- **Total latency = 136 s** — decoding 120 tokens at 60 tok/s takes 2 s, finishing at t=22; 22 − 4 = 18 s… wait, that gives 18, not 136.\n\nLet me redo this carefully:\n\n- B arrives at t=4. A occupies the server from t=0 to t=17.\n- **Queue delay**: B waits from t=4 to t=17 → **13 s**.\n- Prefill: t=17 to t=20 (3 s).\n- Decode: 120 tokens ÷ 60 tok/s = 2 s → t=20 to t=22.\n- **Time to first token from arrival**: t=20 − t=4 = **16 s**.\n- **Total latency from arrival**: t=22 − t=4 = **18 s**.\n\n**13, 16, 18**",
+      "usage": {
+        "prompt_tokens": 65571,
+        "completion_tokens": 339,
+        "total_tokens": 65910,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "stop": "stop",
+      "k": 64,
+      "effort": "off",
+      "phase": "cold",
+      "n": 65571,
+      "cache": 0,
+      "read": 65571,
+      "pre_ms": 34896,
+      "generated": 339,
+      "decode_ms": 5264,
+      "reason": 0,
+      "correct": false
+    },
+    {
+      "ttft": 0.172,
+      "visible": 0.172,
+      "total": 2.5,
+      "answer": "**13, 16, 136**\n\n- **Queue delay = 13 s** — B arrives at t=4, but the server is busy with A until t=17.\n- **Time to first token = 16 s** — B starts prefill at t=17, finishes at t=20 (3 s prefill), first token emitted.\n- **Total latency = 136 s** — 120 tokens at 60 tok/s = 2 s of decode, finishing at t=20+120 = 140; 140 − 4 = 136 s from arrival.",
+      "usage": {
+        "prompt_tokens": 65571,
+        "completion_tokens": 149,
+        "total_tokens": 65720,
+        "prompt_tokens_details": {
+          "cached_tokens": 65566
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "stop": "stop",
+      "k": 64,
+      "effort": "off",
+      "phase": "replay",
+      "n": 65571,
+      "cache": 65566,
+      "read": 5,
+      "pre_ms": 42,
+      "generated": 149,
+      "decode_ms": 2356,
+      "reason": 0,
+      "correct": false
+    }
+  ]
+}

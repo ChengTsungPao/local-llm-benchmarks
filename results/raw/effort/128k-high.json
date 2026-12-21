@@ -1,0 +1,63 @@
+{
+  "seed": "f377907b9ffc4f34a4dea14b29a4ebf6",
+  "rows": [
+    {
+      "ttft": 74.469,
+      "visible": 86.672,
+      "total": 86.797,
+      "answer": "13,16,18",
+      "usage": {
+        "prompt_tokens": 131104,
+        "completion_tokens": 866,
+        "total_tokens": 131970,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 857
+        }
+      },
+      "stop": "stop",
+      "k": 128,
+      "effort": "high",
+      "phase": "cold",
+      "n": 131104,
+      "cache": 0,
+      "read": 131104,
+      "pre_ms": 74261,
+      "generated": 866,
+      "decode_ms": 12340,
+      "reason": 857,
+      "correct": true
+    },
+    {
+      "ttft": 0.172,
+      "visible": 11.781,
+      "total": 11.906,
+      "answer": "13,16,18",
+      "usage": {
+        "prompt_tokens": 131104,
+        "completion_tokens": 835,
+        "total_tokens": 131939,
+        "prompt_tokens_details": {
+          "cached_tokens": 131100
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 826
+        }
+      },
+      "stop": "stop",
+      "k": 128,
+      "effort": "high",
+      "phase": "replay",
+      "n": 131104,
+      "cache": 131100,
+      "read": 4,
+      "pre_ms": 46,
+      "generated": 835,
+      "decode_ms": 11749,
+      "reason": 826,
+      "correct": true
+    }
+  ]
+}

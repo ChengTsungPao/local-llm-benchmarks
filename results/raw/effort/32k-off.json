@@ -1,0 +1,63 @@
+{
+  "seed": "02f5170a33554f88915997b1deab78c4",
+  "rows": [
+    {
+      "ttft": 17.515,
+      "visible": 17.515,
+      "total": 19.625,
+      "answer": "**13, 16, 136**\n\n- **Queue delay = 13 s** — B arrives at t=4 while A occupies the server until t=17, so B waits 13 s.\n- **Time to first token = 16 s** — 13 s queueing + 3 s prefill (first token emitted at the end of prefill).\n- **Total latency = 136 s** — 16 s to first token + 120 tokens ÷ 60 tok/s = 120 s of decode.",
+      "usage": {
+        "prompt_tokens": 32804,
+        "completion_tokens": 130,
+        "total_tokens": 32934,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "stop": "stop",
+      "k": 32,
+      "effort": "off",
+      "phase": "cold",
+      "n": 32804,
+      "cache": 0,
+      "read": 32804,
+      "pre_ms": 17409,
+      "generated": 130,
+      "decode_ms": 2126,
+      "reason": 0,
+      "correct": false
+    },
+    {
+      "ttft": 0.141,
+      "visible": 0.141,
+      "total": 1.938,
+      "answer": "**13, 16, 136**\n\n- **Queue delay = 13 s** — B arrives at t=4 while A occupies the server until t=17, so B waits 13 s.\n- **Time to first token = 16 s** — 13 s queueing + 3 s prefill (first token emitted at the end of prefill).\n- **Total latency = 136 s** — 16 s to first token + 120 tokens ÷ 60 tok/s = 120 s of decode.",
+      "usage": {
+        "prompt_tokens": 32804,
+        "completion_tokens": 130,
+        "total_tokens": 32934,
+        "prompt_tokens_details": {
+          "cached_tokens": 32799
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "stop": "stop",
+      "k": 32,
+      "effort": "off",
+      "phase": "replay",
+      "n": 32804,
+      "cache": 32799,
+      "read": 5,
+      "pre_ms": 38,
+      "generated": 130,
+      "decode_ms": 1819,
+      "reason": 0,
+      "correct": false
+    }
+  ]
+}

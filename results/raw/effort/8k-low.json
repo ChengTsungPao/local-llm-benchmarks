@@ -1,0 +1,63 @@
+{
+  "seed": "efb07566bd254f6398aeb5ac60deef7f",
+  "rows": [
+    {
+      "ttft": 4.969,
+      "visible": 6.078,
+      "total": 6.235,
+      "answer": "13, 16, 18",
+      "usage": {
+        "prompt_tokens": 8223,
+        "completion_tokens": 84,
+        "total_tokens": 8307,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 73
+        }
+      },
+      "stop": "stop",
+      "k": 8,
+      "effort": "low",
+      "phase": "cold",
+      "n": 8223,
+      "cache": 0,
+      "read": 8223,
+      "pre_ms": 4910,
+      "generated": 84,
+      "decode_ms": 1285,
+      "reason": 73,
+      "correct": true
+    },
+    {
+      "ttft": 0.078,
+      "visible": 1.125,
+      "total": 1.266,
+      "answer": "13, 16, 18",
+      "usage": {
+        "prompt_tokens": 8223,
+        "completion_tokens": 84,
+        "total_tokens": 8307,
+        "prompt_tokens_details": {
+          "cached_tokens": 8219
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 73
+        }
+      },
+      "stop": "stop",
+      "k": 8,
+      "effort": "low",
+      "phase": "replay",
+      "n": 8223,
+      "cache": 8219,
+      "read": 4,
+      "pre_ms": 37,
+      "generated": 84,
+      "decode_ms": 1198,
+      "reason": 73,
+      "correct": true
+    }
+  ]
+}

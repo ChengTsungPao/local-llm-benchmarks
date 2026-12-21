@@ -1,0 +1,63 @@
+{
+  "seed": "b43830a1fe3f4604b53f317b73e7b013",
+  "rows": [
+    {
+      "ttft": 5.234,
+      "visible": 5.234,
+      "total": 7.625,
+      "answer": "**13, 16, 136**\n\n- **Queue delay = 13 s** — B arrives at t=4, but the server is busy with A until t=17.\n- **Time to first token = 16 s** — 13 s waiting + 3 s prefill (first token emitted at t=20).\n- **Total latency = 136 s** — 16 s to first token + 120 tokens ÷ 60 tok/s = 120 s of decode (finishes at t=140).",
+      "usage": {
+        "prompt_tokens": 8229,
+        "completion_tokens": 132,
+        "total_tokens": 8361,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "stop": "stop",
+      "k": 8,
+      "effort": "off",
+      "phase": "cold",
+      "n": 8229,
+      "cache": 0,
+      "read": 8229,
+      "pre_ms": 5132,
+      "generated": 132,
+      "decode_ms": 2403,
+      "reason": 0,
+      "correct": false
+    },
+    {
+      "ttft": 0.094,
+      "visible": 0.094,
+      "total": 1.938,
+      "answer": "**13, 16, 136**\n\n- **Queue delay = 13 s** — B arrives at t=4, but the server is busy with A until t=17.\n- **Time to first token = 16 s** — prefill runs t=17→20, first token emitted at t=20 (4 s after arrival).\n- **Total latency = 136 s** — 120 tokens at 60 tok/s = 2 s of decode, finishing at t=140 (140 − 4).",
+      "usage": {
+        "prompt_tokens": 8229,
+        "completion_tokens": 131,
+        "total_tokens": 8360,
+        "prompt_tokens_details": {
+          "cached_tokens": 8224
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "stop": "stop",
+      "k": 8,
+      "effort": "off",
+      "phase": "replay",
+      "n": 8229,
+      "cache": 8224,
+      "read": 5,
+      "pre_ms": 38,
+      "generated": 131,
+      "decode_ms": 1860,
+      "reason": 0,
+      "correct": false
+    }
+  ]
+}

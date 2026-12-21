@@ -1,0 +1,71 @@
+{
+  "seed": "269b1a3cb6d74ca6bd183e00eb8498d9",
+  "rows": [
+    {
+      "k": 96,
+      "phase": "cold",
+      "ttft": 54.031,
+      "total": 98315,
+      "reused": 0,
+      "read": 98315,
+      "ms": 53818,
+      "answer": "",
+      "usage": {
+        "prompt_tokens": 98315,
+        "completion_tokens": 8,
+        "total_tokens": 98323,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 8
+        }
+      },
+      "body_sha256": "6a6bfb275f15628895878c46ce3d43f7119567bafd61bedfdf22114151954c5b"
+    },
+    {
+      "k": 96,
+      "phase": "identical",
+      "ttft": 0.14,
+      "total": 98315,
+      "reused": 98311,
+      "read": 4,
+      "ms": 28,
+      "answer": "",
+      "usage": {
+        "prompt_tokens": 98315,
+        "completion_tokens": 8,
+        "total_tokens": 98323,
+        "prompt_tokens_details": {
+          "cached_tokens": 98311
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 8
+        }
+      },
+      "body_sha256": "6a6bfb275f15628895878c46ce3d43f7119567bafd61bedfdf22114151954c5b"
+    },
+    {
+      "k": 96,
+      "phase": "next_turn",
+      "ttft": 1.094,
+      "total": 99333,
+      "reused": 98311,
+      "read": 1022,
+      "ms": 962,
+      "answer": "",
+      "usage": {
+        "prompt_tokens": 99333,
+        "completion_tokens": 8,
+        "total_tokens": 99341,
+        "prompt_tokens_details": {
+          "cached_tokens": 98311
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 8
+        }
+      },
+      "body_sha256": "164a2612f48907745a64035b75da5b98b35977b74ab9f3adc7c4a7344e99dd91"
+    }
+  ]
+}

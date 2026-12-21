@@ -1,0 +1,167 @@
+{
+  "runs": 5,
+  "models": [
+    {
+      "selector": "llm-gateway/qwen4-35b-a3b-iq4xs-256k-strata",
+      "model": "llm-gateway/qwen4-35b-a3b-iq4xs-256k-strata",
+      "results": [
+        {
+          "ok": true,
+          "transport": "http",
+          "ttftMs": 3766.5298999999995,
+          "generationMs": 277.2567000000008,
+          "durationMs": 4043.7866000000004,
+          "inputTokens": 6124,
+          "outputTokens": 20,
+          "tokensPerSecond": 4.94585940811021,
+          "generationTps": 72.13531719882673,
+          "prefillTps": 1625.8997439526502,
+          "cost": 0,
+          "challenge": "prefill"
+        },
+        {
+          "ok": true,
+          "transport": "http",
+          "ttftMs": 3726.5765,
+          "generationMs": 175.36469999999917,
+          "durationMs": 3901.9411999999993,
+          "inputTokens": 6127,
+          "outputTokens": 13,
+          "tokensPerSecond": 3.331675013452279,
+          "generationTps": 74.13122481320391,
+          "prefillTps": 1644.1363809383759,
+          "cost": 0,
+          "challenge": "prefill"
+        },
+        {
+          "ok": true,
+          "transport": "http",
+          "ttftMs": 3674.706699999999,
+          "generationMs": 164.3599000000013,
+          "durationMs": 3839.0666,
+          "inputTokens": 6126,
+          "outputTokens": 13,
+          "tokensPerSecond": 3.3862397698440554,
+          "generationTps": 79.09471835891783,
+          "prefillTps": 1667.0718237186118,
+          "cost": 0,
+          "challenge": "prefill"
+        },
+        {
+          "ok": true,
+          "transport": "http",
+          "ttftMs": 3742.275099999999,
+          "generationMs": 302.01910000000134,
+          "durationMs": 4044.2942000000003,
+          "inputTokens": 6125,
+          "outputTokens": 22,
+          "tokensPerSecond": 5.4397625177713325,
+          "generationTps": 72.84307515650468,
+          "prefillTps": 1636.704901785548,
+          "cost": 0,
+          "challenge": "prefill"
+        },
+        {
+          "ok": true,
+          "transport": "http",
+          "ttftMs": 3676.351099999998,
+          "generationMs": 169.57750000000306,
+          "durationMs": 3845.928600000001,
+          "inputTokens": 6127,
+          "outputTokens": 13,
+          "tokensPerSecond": 3.3801979579132064,
+          "generationTps": 76.66111365009961,
+          "prefillTps": 1666.598165773667,
+          "cost": 0,
+          "challenge": "prefill"
+        }
+      ],
+      "stats": {
+        "ttftMs": {
+          "mean": 3717.2878599999995,
+          "min": 3674.706699999999,
+          "p50": 3726.5765,
+          "p95": 3766.5298999999995,
+          "max": 3766.5298999999995
+        },
+        "durationMs": {
+          "mean": 3935.0034400000004,
+          "min": 3839.0666,
+          "p50": 3901.9411999999993,
+          "p95": 4044.2942000000003,
+          "max": 4044.2942000000003
+        },
+        "tokensPerSecond": {
+          "mean": 4.096746933418216,
+          "min": 3.331675013452279,
+          "p50": 3.3862397698440554,
+          "p95": 5.4397625177713325,
+          "max": 5.4397625177713325
+        },
+        "generationTps": {
+          "mean": 74.97308983551055,
+          "min": 72.13531719882673,
+          "p50": 74.13122481320391,
+          "p95": 79.09471835891783,
+          "max": 79.09471835891783
+        },
+        "prefillTps": {
+          "mean": 1648.0822032337705,
+          "min": 1625.8997439526502,
+          "p50": 1644.1363809383759,
+          "p95": 1667.0718237186118,
+          "max": 1667.0718237186118
+        },
+        "inputTokens": 6125.8,
+        "outputTokens": 16.2,
+        "cost": 0
+      },
+      "byChallenge": {
+        "prefill": {
+          "ttftMs": {
+            "mean": 3717.2878599999995,
+            "min": 3674.706699999999,
+            "p50": 3726.5765,
+            "p95": 3766.5298999999995,
+            "max": 3766.5298999999995
+          },
+          "durationMs": {
+            "mean": 3935.0034400000004,
+            "min": 3839.0666,
+            "p50": 3901.9411999999993,
+            "p95": 4044.2942000000003,
+            "max": 4044.2942000000003
+          },
+          "tokensPerSecond": {
+            "mean": 4.096746933418216,
+            "min": 3.331675013452279,
+            "p50": 3.3862397698440554,
+            "p95": 5.4397625177713325,
+            "max": 5.4397625177713325
+          },
+          "generationTps": {
+            "mean": 74.97308983551055,
+            "min": 72.13531719882673,
+            "p50": 74.13122481320391,
+            "p95": 79.09471835891783,
+            "max": 79.09471835891783
+          },
+          "prefillTps": {
+            "mean": 1648.0822032337705,
+            "min": 1625.8997439526502,
+            "p50": 1644.1363809383759,
+            "p95": 1667.0718237186118,
+            "max": 1667.0718237186118
+          },
+          "inputTokens": 6125.8,
+          "outputTokens": 16.2,
+          "cost": 0
+        }
+      },
+      "phases": {}
+    }
+  ],
+  "failures": 0,
+  "serviceTierByFamily": {},
+  "profile": "prefill"
+}

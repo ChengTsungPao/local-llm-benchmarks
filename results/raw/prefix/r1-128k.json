@@ -1,0 +1,153 @@
+{
+  "runs": 2,
+  "maxTokens": 8,
+  "models": [
+    {
+      "selector": "llm-gateway/qwen4-35b-a3b-iq4xs-256k-strata",
+      "model": "llm-gateway/qwen4-35b-a3b-iq4xs-256k-strata",
+      "results": [
+        {
+          "ok": true,
+          "transport": "http",
+          "ttftMs": 26178.015199999998,
+          "generationMs": 109.62900000000081,
+          "durationMs": 26287.6442,
+          "inputTokens": 131688,
+          "outputTokens": 8,
+          "tokensPerSecond": 0.3043254823115721,
+          "generationTps": 72.97339207691341,
+          "prefillTps": 5030.480691293968,
+          "cost": 0
+        },
+        {
+          "ok": true,
+          "transport": "http",
+          "ttftMs": 5588.961299999999,
+          "generationMs": 104.97360000000117,
+          "durationMs": 5693.9349,
+          "inputTokens": 131688,
+          "outputTokens": 8,
+          "tokensPerSecond": 1.4050037698885527,
+          "generationTps": 76.2096374707537,
+          "prefillTps": 23562.15993122014,
+          "cost": 0
+        }
+      ],
+      "stats": {
+        "ttftMs": {
+          "mean": 15883.488249999999,
+          "min": 5588.961299999999,
+          "p50": 5588.961299999999,
+          "p95": 26178.015199999998,
+          "max": 26178.015199999998
+        },
+        "durationMs": {
+          "mean": 15990.78955,
+          "min": 5693.9349,
+          "p50": 5693.9349,
+          "p95": 26287.6442,
+          "max": 26287.6442
+        },
+        "tokensPerSecond": {
+          "mean": 0.8546646261000623,
+          "min": 0.3043254823115721,
+          "p50": 0.3043254823115721,
+          "p95": 1.4050037698885527,
+          "max": 1.4050037698885527
+        },
+        "generationTps": {
+          "mean": 74.59151477383355,
+          "min": 72.97339207691341,
+          "p50": 72.97339207691341,
+          "p95": 76.2096374707537,
+          "max": 76.2096374707537
+        },
+        "prefillTps": {
+          "mean": 14296.320311257054,
+          "min": 5030.480691293968,
+          "p50": 5030.480691293968,
+          "p95": 23562.15993122014,
+          "max": 23562.15993122014
+        },
+        "inputTokens": 131688,
+        "outputTokens": 8,
+        "cost": 0
+      },
+      "byChallenge": {},
+      "phases": {},
+      "cachePairs": [
+        {
+          "cold": {
+            "phase": "cold",
+            "result": {
+              "ok": true,
+              "transport": "http",
+              "ttftMs": 26178.015199999998,
+              "generationMs": 109.62900000000081,
+              "durationMs": 26287.6442,
+              "inputTokens": 131688,
+              "outputTokens": 8,
+              "tokensPerSecond": 0.3043254823115721,
+              "generationTps": 72.97339207691341,
+              "prefillTps": 5030.480691293968,
+              "cost": 0
+            },
+            "usage": {
+              "inputTokens": 41097,
+              "outputTokens": 8,
+              "cacheReadTokens": 90591,
+              "cacheWriteTokens": 0,
+              "totalTokens": 131696,
+              "cost": 0
+            },
+            "requestIdObserved": false,
+            "observations": [
+              "prompt_cache_read_observed"
+            ]
+          },
+          "warm": {
+            "phase": "warm",
+            "result": {
+              "ok": true,
+              "transport": "http",
+              "ttftMs": 5588.961299999999,
+              "generationMs": 104.97360000000117,
+              "durationMs": 5693.9349,
+              "inputTokens": 131688,
+              "outputTokens": 8,
+              "tokensPerSecond": 1.4050037698885527,
+              "generationTps": 76.2096374707537,
+              "prefillTps": 23562.15993122014,
+              "cost": 0
+            },
+            "usage": {
+              "inputTokens": 7473,
+              "outputTokens": 8,
+              "cacheReadTokens": 124215,
+              "cacheWriteTokens": 0,
+              "totalTokens": 131696,
+              "cost": 0
+            },
+            "requestIdObserved": false,
+            "observations": [
+              "prompt_cache_read_observed"
+            ]
+          },
+          "coldAlreadyWarm": true,
+          "stablePrefix": true,
+          "suffixChanged": true,
+          "promptCacheKeyStable": true,
+          "statefulResponsesDisabled": true,
+          "freshProviderSessionState": true,
+          "payloadStructureStable": true
+        }
+      ]
+    }
+  ],
+  "failures": 0,
+  "serviceTierByFamily": {},
+  "cache": {
+    "pairs": 1,
+    "concurrency": 1
+  }
+}

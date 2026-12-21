@@ -1,0 +1,63 @@
+{
+  "seed": "b0c1042c8a4544cd9f0aae9d7faddc19",
+  "rows": [
+    {
+      "ttft": 74.313,
+      "visible": 74.313,
+      "total": 76.672,
+      "answer": "**13, 16, 136**\n\n- **Queue delay = 13 s** — B arrives at t=4 while A is still running (until t=17), so B waits 13 s.\n- **Time to first token = 16 s** — 13 s queue + 3 s prefill (first token emitted at t=20).\n- **Total latency = 136 s** — 16 s to first token + 120 tokens ÷ 60 tok/s = 16 + 120 = 136 s (finishes at t=140).",
+      "usage": {
+        "prompt_tokens": 131106,
+        "completion_tokens": 145,
+        "total_tokens": 131251,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "stop": "stop",
+      "k": 128,
+      "effort": "off",
+      "phase": "cold",
+      "n": 131106,
+      "cache": 0,
+      "read": 131106,
+      "pre_ms": 74069,
+      "generated": 145,
+      "decode_ms": 2379,
+      "reason": 0,
+      "correct": false
+    },
+    {
+      "ttft": 0.219,
+      "visible": 0.219,
+      "total": 4.016,
+      "answer": "**4, 16, 136**\n\n- **Queue delay = 4 s** — B arrives at t=4 while A is still running (A finishes at t=17), so B waits until t=17.\n- **Time to first token = 16 s** — B starts prefill at t=17 (3 s) and emits its first token at t=20; 20 − 4 = 16.\n- **Total latency = 136 s** — 120 tokens ÷ 60 tok/s = 2 s of decode, so B finishes at t=22; 22 − 4 = 18 s of service, plus the 4 s wait... more precisely: completion at t = 17 + 3 + 2 = 22, and 22 − 4 = 18 s... \n\nCorrection on the third value: completion is at t = 17 + 3 + 2 = 22, so latency from arrival is 22 − 4 = **18 s**.\n\n**4, 16, 18**",
+      "usage": {
+        "prompt_tokens": 131106,
+        "completion_tokens": 253,
+        "total_tokens": 131359,
+        "prompt_tokens_details": {
+          "cached_tokens": 131101
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "stop": "stop",
+      "k": 128,
+      "effort": "off",
+      "phase": "replay",
+      "n": 131106,
+      "cache": 131101,
+      "read": 5,
+      "pre_ms": 39,
+      "generated": 253,
+      "decode_ms": 3822,
+      "reason": 0,
+      "correct": false
+    }
+  ]
+}
