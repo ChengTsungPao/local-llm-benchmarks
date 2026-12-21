@@ -2,7 +2,7 @@
 
 **Qwen4-35B-A3B UD-IQ4_XS · RTX 3060 12 GB · Strata 0.1.83 · OMP 19.8.6**
 
-[完整數據與限制](docs/results.md) · [環境與重跑](docs/method.md) · [OMP 慢回應案例](docs/diagnosis.md) · [85 筆 CSV](results/measurements.csv)
+[顯卡索引](docs/results.md) · [RTX 3060 詳細分析](docs/results/rtx-3060-12gb.md) · [環境與重跑](docs/method.md) · [OMP 慢回應案例](docs/diagnosis.md) · [85 筆 CSV](results/measurements.csv)
 
 ## 128K 等多久？
 
