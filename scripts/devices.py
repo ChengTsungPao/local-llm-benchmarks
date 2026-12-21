@@ -17,7 +17,11 @@ def cell(value):
     return " ".join(value.split()).replace("|", "\\|")
 
 
-def build():
+def build(home):
+    home.extend([
+        "| CPU | GPU / VRAM | RAM | Model / Quantization | Engine / Context | Report |",
+        "|---|---|---|---|---|---|",
+    ])
     reports = [
         "## 實驗報告",
         "",
@@ -53,6 +57,15 @@ def build():
                     raise ValueError(f"Missing report: {run}")
                 if type(info["context_tokens"]) is not int or info["context_tokens"] <= 0:
                     raise ValueError(f"Invalid context: {run}")
+                n = info["context_tokens"]
+                context = f"{n // 1024}K" if n % 1024 == 0 else f"{n:,}"
+                home.append(
+                    f"| {cell(h['cpu'])} | {cell(h['gpu'])} · {h['vram_gb']} GB "
+                    f"| {h['ram_gb']} GB {cell(h['ram_type'])} "
+                    f"| {cell(meta['name'])}<br>{cell(meta['quantization'])} "
+                    f"| {cell(info['engine'])}<br>{context} "
+                    f"| [查看報告](devices/{name}/{mid}/{rid}/README.md) |"
+                )
                 reports.append(
                     f"| [{cell(meta['name'])}](../models/{mid}.json) | {cell(meta['quantization'])} "
                     f"| [{name}]({name}/hardware.json) | {cell(info['engine'])} "
@@ -70,11 +83,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Check without writing")
     args = parser.parse_args()
-    target = ROOT / "README.md"
-    content = build()
+    home = []
+    index = build(home)
+    readme = ROOT.parent / "README.md"
+    start, end = "<!-- reports:start -->", "<!-- reports:end -->"
+    before, rest = readme.read_text(encoding="utf8").split(start)
+    _, after = rest.split(end)
+    updated = before + start + "\n\n" + "\n".join(home) + "\n\n" + end + after
+    for target, content in [(ROOT / "README.md", index), (readme, updated)]:
+        if args.check:
+            if target.read_text(encoding="utf8") != content:
+                raise SystemExit(f"{target} outdated. Run python scripts/devices.py")
+        else:
+            target.write_bytes(content.encode("utf8"))
     if args.check:
-        if target.read_text(encoding="utf8") != content:
-            raise SystemExit("Index outdated. Run python scripts/devices.py")
-        print("Device index OK")
-    else:
-        target.write_bytes(content.encode("utf8"))
+        print("Device index and homepage OK")
