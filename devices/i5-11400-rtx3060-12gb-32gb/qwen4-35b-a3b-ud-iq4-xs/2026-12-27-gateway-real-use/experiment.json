@@ -1,0 +1,22 @@
+{
+  "engine": "strata",
+  "context_tokens": 262144,
+  "gateway_model": "qwen4-35b-a3b-iq4xs-256k-strata",
+  "kind": "gateway-real-use",
+  "samples": 15452,
+  "default_thinking": "low",
+  "protected_sources": [
+    "omp"
+  ],
+  "omp_grace_s": 600,
+  "engine_config": {
+    "version": "0.1.83",
+    "context": 262144,
+    "kv": "int8",
+    "kv_resident": 16384,
+    "expert_cache_mib": 6412,
+    "arena_mib": 11012,
+    "conversation_cache_mib": 0,
+    "conversation_cache_slots": 4
+  }
+}
