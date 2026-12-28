@@ -10,7 +10,7 @@
 
 <!-- reports:end -->
 
-[所有設備與實驗](devices/README.md) · [新增設備或模型](docs/devices.md)
+[所有設備與實驗](devices/README.md) · [設備變更紀錄](devices/i5-11400-rtx3060-12gb-32gb/changes.md) · [新增設備或模型](docs/devices.md)
 
 ## RTX 3060 · Qwen4 在 128K 要等多久？
 
