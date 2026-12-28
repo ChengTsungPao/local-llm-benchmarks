@@ -10,4 +10,5 @@
 
 | Model | Quantization | Device | Engine | Context | Report |
 |---|---|---|---|---:|---|
+| [Qwen4-35B-A3B](../models/qwen4-35b-a3b-ud-iq4-xs.json) | UD-IQ4_XS | [i5-11400-rtx3060-12gb-32gb](i5-11400-rtx3060-12gb-32gb/hardware.json) | strata | 262,144 | [2026-12-27-gateway-real-use](i5-11400-rtx3060-12gb-32gb/qwen4-35b-a3b-ud-iq4-xs/2026-12-27-gateway-real-use/README.md) |
 | [Qwen4-35B-A3B](../models/qwen4-35b-a3b-ud-iq4-xs.json) | UD-IQ4_XS | [i5-11400-rtx3060-12gb-32gb](i5-11400-rtx3060-12gb-32gb/hardware.json) | Strata 0.1.83 | 262,144 | [2026-12-20-strata-256k](i5-11400-rtx3060-12gb-32gb/qwen4-35b-a3b-ud-iq4-xs/2026-12-20-strata-256k/README.md) |

@@ -6,6 +6,7 @@
 
 | CPU | GPU / VRAM | RAM | Model / Quantization | Engine / Context | Report |
 |---|---|---|---|---|---|
+| Intel Core i5-11400 | NVIDIA RTX 3060 · 12 GB | 32 GB DDR4-3200 (4 x 8 GB) | Qwen4-35B-A3B<br>UD-IQ4_XS | strata<br>256K | [查看報告](devices/i5-11400-rtx3060-12gb-32gb/qwen4-35b-a3b-ud-iq4-xs/2026-12-27-gateway-real-use/README.md) |
 | Intel Core i5-11400 | NVIDIA RTX 3060 · 12 GB | 32 GB DDR4-3200 (4 x 8 GB) | Qwen4-35B-A3B<br>UD-IQ4_XS | Strata 0.1.83<br>256K | [查看報告](devices/i5-11400-rtx3060-12gb-32gb/qwen4-35b-a3b-ud-iq4-xs/2026-12-20-strata-256k/README.md) |
 
 <!-- reports:end -->
